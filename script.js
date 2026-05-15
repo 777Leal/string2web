@@ -109,7 +109,41 @@ function renderProducts(productsArray) {
     card.innerHTML = `
   <img src="${product.imagem}">
 
+  <div class="productContent">
 
+    <h3>${product.nome}</h3>
+
+    <p>R$ ${product.preco}</p>
+
+    <button class="favoriteButton">
+      Favoritar
+    </button>
+
+  </div>
+`
+
+    productsContainer.appendChild(card)
+
+    const favoriteButton = card.querySelector(".favoriteButton")
+
+    favoriteButton.addEventListener("click", () => {
+
+      alert(`${product.nome} favoritado!`)
+
+      let favorites =
+        JSON.parse(localStorage.getItem("favorites")) || []
+
+      favorites.push(product)
+
+      localStorage.setItem(
+        "favorites",
+        JSON.stringify(favorites)
+      )
+    })
+  })
+}
+
+renderProducts(smartphones)
 
 // Filtro de Pesquisa
 
@@ -137,30 +171,3 @@ themeButton.addEventListener("click", () => {
   alert("Tema alterado!")
 })
 
-// API - Escolhemos a cotacao do Dolar
-
-const dollarPrice = document.getElementById("dollarPrice")
-
-async function getDollarPrice() {
-
-  try {
-
-    const response = await fetch(
-      "https://economia.awesomeapi.com.br/json/last/USD-BRL"
-    )
-
-    const data = await response.json()
-
-    const dollar = data.USDBRL.bid
-
-    dollarPrice.innerHTML =
-      `Dólar hoje: R$ ${Number(dollar).toFixed(2)}`
-
-  } catch (error) {
-
-    dollarPrice.innerHTML =
-      "Erro ao carregar cotação."
-  }
-}
-
-getDollarPrice()
