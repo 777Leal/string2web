@@ -160,7 +160,16 @@ searchInput.addEventListener("input", () => {
   renderProducts(filteredProducts)
 })
 
+// Modo Noturno
 
+const themeButton = document.getElementById("themeButton")
+
+themeButton.addEventListener("click", () => {
+
+  document.body.classList.toggle("darkMode")
+
+  alert("Tema alterado!")
+})
 
 // API - Escolhemos a cotacao do Dolar
 
