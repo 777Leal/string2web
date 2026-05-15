@@ -160,14 +160,32 @@ searchInput.addEventListener("input", () => {
   renderProducts(filteredProducts)
 })
 
-// Modo Noturno
 
-const themeButton = document.getElementById("themeButton")
 
-themeButton.addEventListener("click", () => {
+// API - Escolhemos a cotacao do Dolar
 
-  document.body.classList.toggle("darkMode")
+const dollarPrice = document.getElementById("dollarPrice")
 
-  alert("Tema alterado!")
-})
+async function getDollarPrice() {
 
+  try {
+
+    const response = await fetch(
+      "https://economia.awesomeapi.com.br/json/last/USD-BRL"
+    )
+
+    const data = await response.json()
+
+    const dollar = data.USDBRL.bid
+
+    dollarPrice.innerHTML =
+      `Dólar hoje: R$ ${Number(dollar).toFixed(2)}`
+
+  } catch (error) {
+
+    dollarPrice.innerHTML =
+      "Erro ao carregar cotação."
+  }
+}
+
+getDollarPrice()
