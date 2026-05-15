@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JOVI Smart Experience</title>
+
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <header>
+    <h1>JOVI Smart Experience</h1>
+
+    <button id="themeButton">
+      Alterar Tema
+    </button>
+  </header>
+
+  <section class="slideshow">
+    <button id="prev">❮</button>
+
+    <img id="slideImage" src="/assets/images/cel1.png">
+
+    <button id="next">❯</button>
+  </section>
+
+  <section class="welcome">
+    <h2 id="welcomeText"></h2>
+
+    <button id="changeName">
+      Alterar Nome
+    </button>
+  </section>
+
+  <section class="searchSection">
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="Pesquisar smartphone..."
+    >
+  </section>
+
+  <section class="products">
+    <h2>Smartphones JOVI</h2>
+
+    <div id="productsContainer"></div>
+  </section>
+
+  <section class="apiSection">
+    <h2>Cotação do Dólar</h2>
+
+    <div id="dollarPrice">
+      Carregando...
+    </div>
+  </section>
+
+  <script src="/script.js"></script>
+</body>
+</html>
