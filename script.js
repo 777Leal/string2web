@@ -109,41 +109,7 @@ function renderProducts(productsArray) {
     card.innerHTML = `
   <img src="${product.imagem}">
 
-  <div class="productContent">
 
-    <h3>${product.nome}</h3>
-
-    <p>R$ ${product.preco}</p>
-
-    <button class="favoriteButton">
-      Favoritar
-    </button>
-
-  </div>
-`
-
-    productsContainer.appendChild(card)
-
-    const favoriteButton = card.querySelector(".favoriteButton")
-
-    favoriteButton.addEventListener("click", () => {
-
-      alert(`${product.nome} favoritado!`)
-
-      let favorites =
-        JSON.parse(localStorage.getItem("favorites")) || []
-
-      favorites.push(product)
-
-      localStorage.setItem(
-        "favorites",
-        JSON.stringify(favorites)
-      )
-    })
-  })
-}
-
-renderProducts(smartphones)
 
 // Filtro de Pesquisa
 
